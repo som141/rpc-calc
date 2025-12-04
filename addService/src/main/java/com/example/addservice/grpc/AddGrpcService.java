@@ -3,7 +3,7 @@ package com.example.addservice.grpc;
 import com.example.addservice.calculator.AddRequest;
 import com.example.addservice.calculator.AddResponse;
 import com.example.addservice.calculator.CalculatorGrpc;
-import org.springframework.grpc.server.service.GrpcService; // spring-grpc 기준이라면 이쪽 어노테이션 사용
+import net.devh.boot.grpc.server.service.GrpcService;
 
 // spring-grpc 공식에서는 org.springframework.grpc.server.service.GrpcService 사용
 @GrpcService

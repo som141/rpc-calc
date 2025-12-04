@@ -1,19 +1,23 @@
+version: "3.8"
+
 services:
   add-service:
-    build: ./addService
+    build: ./addService         # addService 디렉터리 안의 Dockerfile 사용해서 빌드
     container_name: add-service
     ports:
-      - "8081:8080"   # 호스트 8081 -> 컨테이너 8080 (호스트 포트는 아무거나 상관 없음)
+      - "50051:50051"           # 호스트 50051 -> 컨테이너 50051 (gRPC)
+      # HTTP(Tomcat)도 보고 싶으면 아래 주석 해제
+      # - "8082:8080"           # 호스트 8082 -> 컨테이너 8080 (HTTP)
     restart: unless-stopped
 
   front-server:
-    build: ./frontserver
+    build: ./frontServer        # frontServer 디렉터리 안의 Dockerfile 사용
     container_name: front-server
     ports:
-      - "8080:8080"
+      - "8080:8081"             # 호스트 8080 -> 컨테이너 8081 (웹 페이지)
     environment:
-      - CALC_GRPC_HOST=add-service
-      - CALC_GRPC_PORT=8080    # 🔴 여기 50051 말고 8080으로!
+      - CALC_GRPC_HOST=add-service   # 같은 compose 네트워크의 서비스 이름
+      - CALC_GRPC_PORT=50051         # add-service 컨테이너 내부 gRPC 포트
     depends_on:
       - add-service
     restart: unless-stopped

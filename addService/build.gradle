@@ -1,3 +1,11 @@
+buildscript {
+    // Protocol Buffers (protobuf) 및 gRPC 관련 버전 정의
+    ext {
+        protobufVersion = '3.23.4'
+        protobufPluginVersion = '0.8.18'
+        grpcVersion = '1.58.0'
+    }
+}
 plugins {
     id 'java'
     id 'org.springframework.boot' version '3.4.12'
@@ -25,11 +33,16 @@ ext {
 
 dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-web'
-    implementation 'io.grpc:grpc-services'
-    implementation 'org.springframework.grpc:spring-grpc-server-web-spring-boot-starter'
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
-    testImplementation 'org.springframework.grpc:spring-grpc-test'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    // gRPC - server
+    implementation 'net.devh:grpc-server-spring-boot-starter:3.1.0.RELEASE'
+    if (JavaVersion.current().isJava9Compatible()) {
+        // Java 9+ 호환성을 위한 javax.annotation.Generated 해결 방법
+        // 참조: https://github.com/grpc/grpc-java/issues/3633
+        compileOnly 'org.apache.tomcat:annotations-api:6.0.53'
+        annotationProcessor "jakarta.annotation:jakarta.annotation-api"
+    }
 }
 
 dependencyManagement {
@@ -40,22 +53,20 @@ dependencyManagement {
 
 protobuf {
     protoc {
-        artifact = 'com.google.protobuf:protoc'
+        artifact = "com.google.protobuf:protoc:${protobufVersion}"
     }
+    generatedFilesBaseDir = "$projectDir/build/generated"
     plugins {
         grpc {
-            artifact = 'io.grpc:protoc-gen-grpc-java'
+            artifact = "io.grpc:protoc-gen-grpc-java:${grpcVersion}"
         }
     }
     generateProtoTasks {
         all()*.plugins {
-            grpc {
-                option '@generated=omit'
-            }
+            grpc {}
         }
     }
 }
-
 tasks.named('test') {
     useJUnitPlatform()
 }

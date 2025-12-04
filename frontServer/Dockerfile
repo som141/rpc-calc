@@ -9,7 +9,7 @@ ARG JAR_FILE=build/libs/*.jar
 COPY ${JAR_FILE} app.jar
 
 # 웹 서버 포트
-EXPOSE 8080
+EXPOSE 8081
 
 # Spring Boot 실행
 ENTRYPOINT ["java","-jar","/app/app.jar"]
