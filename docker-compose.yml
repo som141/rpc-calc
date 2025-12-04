@@ -1,0 +1,19 @@
+services:
+  add-service:
+    build: ./addService
+    container_name: add-service
+    ports:
+      - "8081:8080"   # 호스트 8081 -> 컨테이너 8080 (호스트 포트는 아무거나 상관 없음)
+    restart: unless-stopped
+
+  front-server:
+    build: ./frontserver
+    container_name: front-server
+    ports:
+      - "8080:8080"
+    environment:
+      - CALC_GRPC_HOST=add-service
+      - CALC_GRPC_PORT=8080    # 🔴 여기 50051 말고 8080으로!
+    depends_on:
+      - add-service
+    restart: unless-stopped

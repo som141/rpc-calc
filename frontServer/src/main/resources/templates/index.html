@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>gRPC Calculator (Viewer Service)</title>
+</head>
+<body>
+<h1>gRPC Calculator (Viewer)</h1>
+
+<form action="/add" method="post">
+    <label>첫 번째 숫자:
+        <input type="number" name="a" th:value="${a}" required>
+    </label>
+    <br/><br/>
+    <label>두 번째 숫자:
+        <input type="number" name="b" th:value="${b}" required>
+    </label>
+    <br/><br/>
+    <button type="submit">합 계산</button>
+</form>
+
+<hr/>
+
+<div th:if="${result != null}">
+    <h2>결과</h2>
+    <p th:text="${a} + ' + ' + ${b} + ' = ' + ${result}">결과</p>
+</div>
+
+</body>
+</html>

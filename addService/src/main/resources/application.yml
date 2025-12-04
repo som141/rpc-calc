@@ -1,0 +1,7 @@
+spring:
+  application:
+    name: add-service
+
+grpc:
+  server:
+    port: 50051
